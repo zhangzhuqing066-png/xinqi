@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#252034">
+  <title>管理后台 · 心栖</title>
+  <link rel="stylesheet" href="/admin/workspace.css">
+  <script defer src="/admin/workspace.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">心</span><div><strong>心栖</strong><small>管理后台</small></div></div>
+    <nav aria-label="后台导航" class="navigation">
+      <button type="button" data-view="monitoring">数据监控</button>
+      <button type="button" data-view="workflow" aria-current="page">AI 工作流</button>
+      <button type="button" data-view="conversations">聊天记录</button>
+      <button type="button" data-view="memories">长期记忆</button>
+      <button type="button" data-view="activity">聊天时长</button>
+    </nav>
+    <button type="button" class="logout" id="sign-out">退出后台</button>
+  </aside>
+  <main id="main" class="content" aria-busy="true">
+    <header class="top">
+      <div><h1 id="page-title">AI 工作流</h1><p id="page-description">查看消息如何分流，调试提示词和风险规则。</p></div>
+      <div id="workspace-actions" class="top-actions">
+        <span id="revision" class="status">载入中</span>
+        <button type="button" class="button secondary" id="reload-workflow" disabled>重新加载</button>
+        <button type="button" class="button primary" id="save-workflow" disabled>保存并应用</button>
+      </div>
+    </header>
+    <p id="alert" class="feedback" role="status" hidden></p>
+
+    <section id="view-monitoring" class="monitoring" aria-label="数据监控" hidden>
+      <form class="panel monitor-toolbar" id="monitor-filter">
+        <label class="field">统计时段<select name="days"><option value="1">今天</option><option value="7" selected>近 7 天</option><option value="30">近 30 天</option><option value="90">近 90 天</option></select></label>
+        <button type="submit" class="button secondary">刷新数据</button>
+        <p class="muted" id="monitor-status" role="status"></p>
+      </form>
+      <div id="monitor-results" class="monitor-sections" hidden>
+        <section class="panel" aria-labelledby="monitor-user-title">
+          <div class="panel-head"><div><h2 id="monitor-user-title">用户与对话</h2><p>按北京时间统计。注册用户数为当前累计值。</p></div></div>
+          <dl class="metric-grid" id="monitor-users"></dl>
+        </section>
+        <section class="panel" aria-labelledby="monitor-reply-title">
+          <div class="panel-head"><div><h2 id="monitor-reply-title">AI 回复质量</h2><p>使用新增监控后采集的数据。</p></div></div>
+          <dl class="metric-grid" id="monitor-replies"></dl>
+        </section>
+        <section class="panel" aria-labelledby="monitor-role-title">
+          <div class="panel-head"><div><h2 id="monitor-role-title">角色使用频率</h2><p>按发送给各角色的消息轮数计算占比。</p></div></div>
+          <ul class="role-usage" id="monitor-roles"></ul>
+        </section>
+      </div>
+    </section>
+
+    <section id="view-workflow" aria-label="AI 工作流">
+      <div class="board">
+        <div class="workbench">
+          <section class="panel" aria-labelledby="flow-title">
+            <div class="panel-head"><div><h2 id="flow-title">运行流程</h2><p>试跑后，经过的节点会亮起。</p></div></div>
+            <ol class="flow" id="flow"></ol>
+            <div class="risk-branches" id="risk-branches"></div>
+            <details class="reference"><summary>查看风险等级与回应方式</summary><dl id="risk-guide" class="risk-guide"></dl></details>
+          </section>
+
+          <section class="panel" aria-labelledby="prompts-title">
+            <div class="panel-head"><div><h2 id="prompts-title">提示词</h2><p>为分类和回复分别补充要求。固定安全边界优先。</p></div></div>
+            <div class="prompt-grid">
+              <label class="field">风险判定补充<textarea rows="5" id="classification" maxlength="2400" placeholder="例如，区分影视引用与真实处境，留意两者之间的关联。"></textarea></label>
+              <label class="field">对话回应补充<textarea rows="5" id="response" maxlength="3200" placeholder="例如，先承接用户提到的一个具体细节，再考虑是否提问。"></textarea></label>
+            </div>
+            <details class="reference"><summary>查看内置提示词</summary>
+              <div class="prompt-tabs" aria-label="提示词类型" id="prompt-tabs">
+                <button type="button" aria-pressed="true" data-prompt="classification">风险判定</button>
+                <button type="button" aria-pressed="false" data-prompt="response">回复模板</button>
+                <button type="button" aria-pressed="false" data-prompt="roles">角色与关系</button>
+              </div>
+              <pre id="base-prompt"></pre>
+            </details>
+          </section>
+
+          <section class="panel" aria-labelledby="rules-title">
+            <div class="panel-head"><div><h2 id="rules-title">风险规则</h2><p>按文字匹配新增分流规则。保存后应用到后续消息。</p></div>
+              <button class="button secondary" type="button" id="add-rule" disabled>添加规则</button>
+            </div>
+            <p class="empty" id="rule-empty">还没有补充规则。当前使用系统内置判定。</p>
+            <div id="rules"></div>
+          </section>
+        </div>
+
+        <section class="panel tester" aria-labelledby="test-title">
+          <div class="panel-head"><div><h2 id="test-title">工作流调试</h2><p id="model-status">载入模型状态…</p></div></div>
+          <form id="test-form">
+            <div class="pair">
+              <label class="field">角色<select id="test-character"></select></label>
+              <label class="field">场景<select id="test-surface"><option value="chat">私聊</option><option value="moment">朋友圈</option><option value="comment">朋友圈评论</option></select></label>
+            </div>
+            <label class="field">测试消息<textarea id="test-message" required rows="5" maxlength="2000" placeholder="输入一条合成消息，例如「今天有点累，我想坐一会儿。」"></textarea></label>
+            <label class="field">测试方式<select id="test-mode"><option value="local">仅检查本地规则</option><option value="model">调用真实模型</option></select></label>
+            <button class="button primary test-button" type="submit" id="run-test" disabled>试跑当前草稿</button>
+            <p class="muted test-note">试跑结果只在这个页面显示。</p>
+          </form>
+          <div id="test-result" class="test-result" aria-live="polite" hidden>
+            <div class="result-head"><strong id="result-risk"></strong><span id="result-time"></span></div>
+            <p id="result-reply" class="result-reply"></p>
+            <ol id="test-steps" class="trace"></ol>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel records" id="view-conversations" aria-label="聊天记录" hidden>
+      <div class="panel-head"><div><h2>已保存的对话</h2><p>按站内账号、昵称和角色查询用户与 AI 的消息。</p></div><span class="status">只读</span></div>
+      <form class="filters" id="conversation-filter">
+        <label class="field">站内账号或昵称<input name="alias" maxlength="32" autocomplete="off" placeholder="留空查询最近记录"></label>
+        <label class="field">角色<select name="character" data-roles="all"></select></label>
+        <button type="submit" class="button secondary" id="query-conversations" disabled>查询</button>
+      </form>
+      <div class="table-shell"><table><thead><tr><th scope="col">站内账号</th><th scope="col">角色</th><th scope="col">发送方</th><th scope="col">消息</th><th scope="col">时间</th></tr></thead><tbody id="conversation-rows"></tbody></table></div>
+      <p id="conversation-status" class="muted" role="status">点击查询查看已保存的记录。</p>
+      <div class="pager" id="conversation-pager" hidden><button type="button" class="button secondary" data-page="previous">上一页</button><span data-page="number"></span><button type="button" class="button secondary" data-page="next">下一页</button></div>
+    </section>
+
+    <section class="panel records" id="view-memories" aria-label="长期记忆" hidden>
+      <div class="panel-head"><div><h2>已保存的长期记忆</h2><p>每个用户有一个记忆包，可查看来自不同角色的聊天记忆。</p></div><span class="status">只读</span></div>
+      <div class="memory-views" aria-label="长期记忆视图">
+        <button type="button" class="button secondary" data-memory-view="memories" aria-controls="memory-entries" aria-pressed="false">记忆条目</button>
+        <button type="button" class="button secondary" data-memory-view="memory-library" aria-controls="memory-library" aria-pressed="true">记忆库</button>
+      </div>
+      <form class="filters" id="memory-filter">
+        <label class="field"><span id="memory-alias-label">站内账号或昵称</span><input name="alias" maxlength="32" autocomplete="off" placeholder="搜索站内账号或昵称"></label>
+        <label class="field">角色<select name="character" data-roles="all"></select></label>
+        <button type="submit" class="button secondary" id="query-memories" disabled>查询</button>
+      </form>
+      <div id="memory-entries" class="record-results" hidden>
+        <div class="table-shell"><table><thead><tr><th scope="col">站内账号</th><th scope="col">角色</th><th scope="col">保存内容</th><th scope="col">保存时间</th></tr></thead><tbody id="memory-rows"></tbody></table></div>
+        <p id="memory-status" class="muted" role="status"></p>
+        <div class="pager" id="memory-pager" hidden><button type="button" class="button secondary" data-page="previous">上一页</button><span data-page="number"></span><button type="button" class="button secondary" data-page="next">下一页</button></div>
+      </div>
+      <div id="memory-library" class="record-results">
+        <div class="table-shell"><table><thead><tr><th scope="col">站内账号</th><th scope="col">记忆条数</th><th scope="col" class="memory-library-date">最近保存</th><th scope="col">详情</th></tr></thead><tbody id="memory-library-rows"></tbody></table></div>
+        <p id="memory-library-status" class="muted" role="status"></p>
+        <div class="pager" id="memory-library-pager" hidden><button type="button" class="button secondary" data-page="previous">上一页</button><span data-page="number"></span><button type="button" class="button secondary" data-page="next">下一页</button></div>
+      </div>
+    </section>
+
+    <section class="panel records" id="view-activity" aria-label="聊天时长" hidden>
+      <div class="panel-head"><div><h2>按角色查看聊天时长</h2><p>统计后台上线后，聊天页处于前台且近期有操作的时间。</p></div></div>
+      <form class="filters" id="activity-filter">
+        <label class="field">站内账号或昵称<input name="alias" maxlength="32" placeholder="搜索站内账号或昵称"></label>
+        <label class="field">角色<select name="character" data-roles="all"></select></label>
+        <label class="field">时间<select name="days"><option value="7">近 7 天</option><option value="30" selected>近 30 天</option><option value="90">近 90 天</option><option value="0">全部</option></select></label>
+        <button type="submit" class="button secondary">查询</button>
+      </form>
+      <div class="table-shell"><table><thead><tr><th scope="col">账号</th><th scope="col">角色</th><th scope="col">累计活跃时长</th><th scope="col">最近记录</th></tr></thead><tbody id="activity-rows"></tbody></table></div>
+      <p id="activity-status" class="muted" role="status"></p>
+      <div class="pager" id="activity-pager" hidden><button type="button" class="button secondary" data-page="previous">上一页</button><span data-page="number"></span><button type="button" class="button secondary" data-page="next">下一页</button></div>
+    </section>
+  </main>
+  <dialog id="memory-profile" class="panel memory-profile" aria-labelledby="memory-profile-title" aria-describedby="memory-profile-context">
+    <div class="panel-head">
+      <div><h2 id="memory-profile-title">用户记忆包</h2><p id="memory-profile-context"></p></div>
+      <form method="dialog"><button type="submit" class="button secondary" autofocus>关闭</button></form>
+    </div>
+    <p id="memory-profile-status" class="muted" role="status"></p>
+    <div id="memory-profile-groups" class="memory-profile-groups"></div>
+  </dialog>
+</body>
+</html>

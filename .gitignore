@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.data/
+.local-data/
+data/
+dist/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log
+node_modules/
+outputs/
+preview-*.png
+.openai/
+admin-credential
+admin-login.txt

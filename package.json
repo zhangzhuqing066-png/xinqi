@@ -1,0 +1,13 @@
+{
+  "name": "xinqi-companion",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node build-site.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5fa">
+  <meta name="description" content="心栖 AI 情感陪伴，在这里聊聊今天。">
+  <title>心栖 · AI 情感陪伴</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M12 20.5c-.4 0-7.6-4.4-7.6-9.3a4.1 4.1 0 0 1 7.6-2 4.1 4.1 0 0 1 7.6 2c0 4.9-7.2 9.3-7.6 9.3Z"/><path d="M12 5V2.8M5.5 5.8 4 4.3m14.5 1.5L20 4.3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.1 3h3.8l.6 2.5 2 .9 2.2-1.3L21 7.7l-1.4 2.2.4 2.1 2 1.4-.8 3.4-2.6.2-1.4 1.6.2 2.5-3.4.9-1.6-2h-2.1l-1.6 2-3.4-.9.2-2.5-1.4-1.6-2.6-.2-.8-3.4 2-1.4.4-2.1L3 7.7l2.3-2.6 2.2 1.3 2-.9Z" transform="translate(1.25 0) scale(.9)"/><circle cx="12" cy="11.5" r="3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.8 5.1 4.4 8.7 9.5 9.5-5.1.8-8.7 4.4-9.5 9.5-.8-5.1-4.4-8.7-9.5-9.5 5.1-.8 8.7-4.4 9.5-9.5Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8 8 0 0 1-8.5 7.7 9.7 9.7 0 0 1-2.9-.5L5 20l.8-3.8a7.2 7.2 0 0 1-2.3-4.7A8 8 0 0 1 12 4a8 8 0 0 1 8.5 7.5Z"/><path d="M8.5 11.5h7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 15.6 4 9.8A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 8 2.2C20 15.6 12 20 12 20Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 15.2A8.7 8.7 0 0 1 8.8 3.6a8.7 8.7 0 1 0 11.6 11.6Z"/><path d="M16.5 3v5m-2.5-2.5h5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-6.5 18-4.1-7.4L3 9.5 21 3Zm0 0L10.4 13.6"/></symbol>
+    <symbol id="i-moments" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="m4 16 5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="8.5" r="1"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18m3-12h4m-4 4h4"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="心栖，AI 情感陪伴">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-brand"/></svg></span>
+        <span class="brand-name">心栖<span class="brand-dot">.</span></span>
+        <span class="brand-description">AI 情感陪伴</span>
+      </div>
+      <nav class="top-actions" id="top-actions" aria-label="产品导航" hidden>
+        <button class="button icon-button mobile-profile" type="button" id="open-mobile-profile" aria-label="我的主页">
+          <span class="self-avatar avatar-moon" id="mobile-self-avatar" aria-hidden="true">🌙</span>
+        </button>
+        <button class="button quiet settings-button" type="button" id="open-settings" aria-label="设置">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>设置</span>
+        </button>
+        <button class="button primary login-button" type="button" id="open-account">
+          <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span id="account-label">账户</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-gate" id="auth-gate" aria-labelledby="auth-title">
+    <div class="auth-scene" aria-hidden="true"></div>
+    <div class="auth-card">
+      <h1 id="auth-title">登录心栖</h1>
+      <p class="dialog-note" id="auth-loading" role="status">正在检查登录状态…</p>
+      <form class="login-form" id="login-form" hidden>
+        <p class="dialog-note" id="account-form-note">登录后，就可以和伴侣聊天、分享朋友圈。</p>
+        <label for="account-alias" id="account-identifier-label">邮箱、手机号或账号</label>
+        <input type="text" id="account-alias" required maxlength="254" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="请输入邮箱、手机号或账号">
+        <label for="account-password">密码</label>
+        <input type="password" id="account-password" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="至少 8 个字符">
+        <button class="button primary dialog-action" id="account-submit" type="submit">登录</button>
+        <button class="button quiet" id="account-toggle" type="button">没有账号？创建账号</button>
+      </form>
+      <p class="form-status" id="auth-status" role="status" hidden></p>
+    </div>
+  </main>
+
+  <div class="workspace" id="workspace" hidden>
+    <aside class="sidebar" aria-label="聊天与动态">
+      <button class="self-profile" id="open-self-profile" type="button">
+        <span class="self-avatar avatar-moon" id="self-avatar" aria-hidden="true">🌙</span>
+        <span class="self-profile-name"><strong id="self-name">我</strong><small>我的主页</small></span>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </button>
+      <nav class="sidebar-nav" aria-label="聊天与朋友圈">
+        <button class="button quiet" id="open-moments" type="button" aria-label="朋友圈">
+          <svg class="icon" aria-hidden="true"><use href="#i-moments"/></svg>朋友圈<span class="moment-unread-dot" aria-hidden="true" hidden></span>
+        </button>
+      </nav>
+      <div class="sidebar-heading">
+        <h2 id="sidebar-title">聊天伴侣</h2>
+      </div>
+      <nav class="companion-list" id="desktop-companions" aria-label="切换聊天伴侣"></nav>
+    </aside>
+
+    <main class="chat" id="chat-view" aria-labelledby="chat-name">
+      <header class="chat-header">
+        <button class="button icon-button mobile-companions" id="open-companions" type="button" aria-label="选择聊天伴侣">
+          <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>
+        </button>
+        <button type="button" id="header-avatar" class="avatar avatar-header avatar-lin avatar-link" aria-label="查看林栖的主页"></button>
+        <div class="chat-identity">
+          <h1 id="chat-name">林栖</h1>
+          <p id="chat-role">温柔倾听者 · AI 伴侣</p>
+        </div>
+        <button class="button icon-button mobile-moments" type="button" id="open-mobile-moments" aria-label="朋友圈">
+          <svg class="icon" aria-hidden="true"><use href="#i-moments"/></svg>
+          <span class="moment-unread-dot" aria-hidden="true" hidden></span>
+        </button>
+        <button class="button icon-button chat-self-profile" type="button" id="open-chat-self-profile" aria-label="我的主页" title="我的主页">
+          <span class="self-avatar avatar-moon" id="chat-self-avatar" aria-hidden="true">🌙</span>
+        </button>
+      </header>
+
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="chat-inner">
+          <section class="welcome" aria-labelledby="welcome-title">
+            <div class="welcome-content">
+              <h2 id="welcome-title">慢慢说，我听着。</h2>
+              <p class="welcome-subtitle" id="welcome-subtitle">心里那句不好说的话，也可以等准备好了再讲。</p>
+            </div>
+          </section>
+          <div class="day-divider" id="conversation-divider" hidden><span id="conversation-date">今天</span></div>
+          <div class="message-list" id="messages" role="log" aria-label="聊天消息"></div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <div class="chat-inner">
+          <div class="service-notice" id="service-notice" role="status">
+            <span id="service-text">正在准备聊天…</span>
+            <button class="button quiet small-button" id="retry-connection" type="button" hidden>重新连接</button>
+          </div>
+          <div class="quick-topics" aria-label="聊天话题">
+            <button class="topic" type="button" data-topic="我想聊聊今天"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>聊聊今天</button>
+            <button class="topic" type="button" data-topic="我现在想要一点安慰"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>想要一点安慰</button>
+            <button class="topic" type="button" data-topic="睡前，我想让自己慢慢放松下来"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>睡前放空</button>
+          </div>
+          <form class="message-form" id="message-form">
+            <label class="sr-only" for="message-input">输入消息</label>
+            <textarea id="message-input" rows="1" maxlength="2000" placeholder="和林栖说点什么…" aria-describedby="chat-privacy composer-hint" disabled></textarea>
+            <button class="button primary send-button" id="send-message" type="submit" aria-label="发送消息" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span>发送</span>
+            </button>
+          </form>
+          <div class="composer-meta">
+            <span id="chat-privacy">DeepSeek 会处理相关内容以生成回复。管理员可查阅已保存的聊天，请避免填写私密信息。</span><span id="composer-hint">Enter 发送 · Shift + Enter 换行</span>
+          </div>
+        </div>
+      </div>
+    </main>
+    <main class="moments" id="moments-view" aria-labelledby="moments-title" hidden>
+      <header class="chat-header">
+        <button class="button icon-button mobile-companions" type="button" id="moments-contacts" aria-label="选择聊天伴侣">
+          <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>
+        </button>
+        <div class="chat-identity">
+          <h1 id="moments-title" tabindex="-1">朋友圈</h1>
+          <p>我和 AI 伴侣的动态</p>
+        </div>
+        <button class="button quiet moment-new-interaction" type="button" id="moment-new-interaction" hidden><span class="moment-unread-dot" aria-hidden="true"></span>新互动</button>
+        <button class="button quiet back-to-chat" type="button" id="back-to-chat">返回聊天</button>
+      </header>
+      <div class="moments-scroll" id="moments-scroll">
+        <div class="chat-inner moments-feed">
+          <form class="moment-compose" id="moment-form" aria-label="发布朋友圈">
+            <label class="compose-title" for="moment-text">分享今天</label>
+            <textarea id="moment-text" rows="3" maxlength="1000" placeholder="这一刻，想分享什么？"></textarea>
+            <div class="moment-preview" id="moment-preview" hidden>
+              <canvas id="moment-preview-image" role="img" aria-label="待发布的图片"></canvas>
+              <button class="button quiet small-button" id="remove-photo" type="button">移除图片</button>
+            </div>
+            <div class="moment-compose-actions">
+              <input class="sr-only" id="moment-image" type="file" accept="image/jpeg,image/png" tabindex="-1">
+              <button class="button quiet" id="pick-photo" type="button"><svg class="icon" aria-hidden="true"><use href="#i-moments"/></svg> 添加图片</button>
+              <button class="button primary" id="publish-moment" type="submit">发布</button>
+            </div>
+            <p class="form-status" id="publish-status" role="status" hidden></p>
+            <div class="private-reply" id="publish-private" role="status" hidden><strong>仅你可见</strong><p id="publish-private-text"></p></div>
+          </form>
+          <div id="moments-feed"></div>
+        </div>
+      </div>
+    </main>
+    <main class="member-page" id="member-view" aria-labelledby="member-title" hidden>
+      <header class="chat-header">
+        <div class="chat-identity"><h1 id="member-title" tabindex="-1">主页</h1></div>
+        <button class="button quiet back-to-chat" type="button" id="back-from-member">返回</button>
+      </header>
+      <div class="moments-scroll">
+        <div class="chat-inner member-inner">
+          <section class="member-intro" aria-labelledby="member-name">
+            <div class="member-heading">
+              <div id="member-avatar"></div>
+              <div><h2 id="member-name"></h2><p id="member-detail"></p></div>
+            </div>
+            <p class="profile-description" id="member-description" hidden></p>
+            <div class="member-tags" id="member-tags" hidden></div>
+            <div class="member-actions">
+              <button class="button primary" type="button" id="member-chat" hidden>开始聊天</button>
+              <button class="button quiet" type="button" id="member-memories" hidden>聊天记忆</button>
+              <button class="button primary" type="button" id="edit-self-profile" hidden>编辑资料</button>
+              <button class="button quiet" type="button" id="member-publish" hidden>发朋友圈</button>
+            </div>
+          </section>
+          <section aria-labelledby="member-moments-title">
+            <h2 class="member-section-title" id="member-moments-title">朋友圈</h2>
+            <div id="member-moments"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <span class="sr-only" id="moment-announcement" role="status"></span>
+  </div>
+
+  <dialog id="companions-dialog" class="dialog" aria-labelledby="mobile-companions-title">
+    <div class="dialog-header">
+      <h2 id="mobile-companions-title">聊天伴侣</h2>
+      <button class="button icon-button close-dialog" type="button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <nav class="companion-list" id="mobile-companions" aria-label="切换聊天伴侣"></nav>
+  </dialog>
+
+  <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-title">
+    <div class="dialog-header">
+      <h2 id="settings-title">聊天设置</h2>
+      <button class="button icon-button close-dialog" type="button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="setting-row">
+      <label for="text-size">聊天字号</label>
+      <select id="text-size"><option value="standard">标准</option><option value="large">较大</option></select>
+    </div>
+    <div class="setting-row">
+      <label for="enter-to-send">按 Enter 发送</label>
+      <input id="enter-to-send" type="checkbox" role="switch" checked>
+    </div>
+    <div class="setting-row memory-setting">
+      <div>
+        <strong>聊天记忆</strong>
+        <p>心栖会记住你在聊天中分享的爱好、习惯和约定。你可以在角色的「聊天记忆」里移除已保存的小事。</p>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span>聊天记录和记忆</span>
+      <button class="button quiet danger-button" id="clear-all" type="button">清除全部</button>
+    </div>
+    <p class="dialog-note">DeepSeek 会处理相关聊天内容以生成回复，管理员可查阅已保存的聊天。请勿填写手机号、证件号或其他私密信息。</p>
+    <p class="form-status" id="settings-status" role="status" hidden></p>
+  </dialog>
+
+  <dialog id="account-dialog" class="dialog" aria-labelledby="account-title">
+    <div class="dialog-header">
+      <h2 id="account-title">我的账户</h2>
+      <button class="button icon-button close-dialog" type="button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="account-details">
+      <p class="dialog-note">已登录 <strong id="account-name"></strong></p>
+      <button class="button quiet logout-button" id="logout" type="button">退出登录</button>
+    </div>
+    <p class="form-status" id="account-status" role="status" hidden></p>
+  </dialog>
+
+  <dialog id="profile-dialog" class="dialog" aria-labelledby="profile-title">
+    <div class="dialog-header">
+      <h2 id="profile-title">聊天记忆</h2>
+      <button class="button icon-button close-dialog" type="button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="profile-identity">
+      <span class="avatar" id="profile-avatar" aria-hidden="true"></span>
+      <div><h3 id="profile-name"></h3><p id="profile-role"></p></div>
+    </div>
+    <p class="profile-description" id="profile-description"></p>
+    <section class="memories-section" aria-labelledby="memory-title">
+      <h3 id="memory-title"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>记得的小事</h3>
+      <p class="dialog-note" id="memory-empty"></p>
+      <ul id="memory-list"></ul>
+      <p class="form-status" id="memory-status" role="status" hidden></p>
+    </section>
+    <button class="button quiet danger-button" id="clear-chat" type="button">清除和该伴侣的聊天</button>
+  </dialog>
+
+  <dialog id="self-profile-dialog" class="dialog" aria-labelledby="self-profile-title">
+    <div class="dialog-header">
+      <h2 id="self-profile-title">我的资料</h2>
+      <button class="button icon-button close-dialog" type="button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <form class="login-form" id="self-profile-form">
+      <fieldset class="avatar-options">
+        <legend>头像</legend>
+        <div class="avatar-options-grid" id="avatar-options"></div>
+      </fieldset>
+      <label for="nickname">昵称</label>
+      <input type="text" id="nickname" maxlength="16" autocomplete="off" placeholder="给自己起个昵称">
+      <label for="region">大致地区</label>
+      <select id="region">
+        <option value="">未设置</option><option>华北</option><option>东北</option><option>华东</option><option>华中</option><option>华南</option><option>西南</option><option>西北</option><option>港澳台</option><option>海外</option><option>不愿透露</option>
+      </select>
+      <label for="profile-tags">兴趣标签</label>
+      <input type="text" id="profile-tags" maxlength="60" autocomplete="off" placeholder="例如：散步、电影、养花">
+      <p class="dialog-note">用逗号或顿号分隔，最多 5 个。这里可以只用昵称，省略真实姓名和联系方式。</p>
+      <button class="button primary dialog-action" id="save-profile" type="submit">保存资料</button>
+    </form>
+    <p class="form-status" id="self-profile-status" role="status" hidden></p>
+  </dialog>
+
+  <dialog id="clear-dialog" class="dialog" aria-labelledby="clear-title" aria-describedby="clear-description">
+    <div class="dialog-header">
+      <h2 id="clear-title">清除聊天</h2>
+      <button class="button icon-button close-dialog" type="button" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="dialog-note" id="clear-description"></p>
+    <div class="confirm-actions">
+      <button class="button quiet" id="cancel-clear" type="button" autofocus>取消</button>
+      <button class="button primary danger-primary" id="confirm-clear" type="button">确认清除</button>
+    </div>
+    <p class="form-status" id="clear-status" role="status" hidden></p>
+  </dialog>
+</body>
+</html>
